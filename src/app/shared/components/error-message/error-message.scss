@@ -1,0 +1,36 @@
+.error-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background-color: rgba(255, 138, 138, 0.1);
+  border: 1px solid #FF8A8A;
+  color: #FF8A8A;
+  max-width: 100%;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.error-icon {
+  flex-shrink: 0;
+}
+
+.error-text {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  font-family: var(--font-family);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,201 @@
+:host {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.movie-detail-page {
+    flex: 1;
+    width: 100%;
+    padding-block: 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-detail-page-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.movie-detail-page-layout {
+    display: grid;
+    grid-template-columns: clamp(220px, 28vw, 300px) minmax(0, 1fr);
+    gap: 50px;
+    margin-block: 50px;
+}
+
+.movie-detail-page-poster {
+    width: 100%;
+    align-self: start;
+    margin: 0;
+}
+
+.movie-detail-page-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.movie-detail-page-meta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 15px;
+    color: var(--secondary);
+}
+
+.movie-detail-page-genre,
+.movie-detail-page-duration {
+    line-height: 1.3;
+}
+
+.movie-detail-page-synopsis {
+    margin-bottom: 40px;
+}
+
+.movie-detail-page-section-title {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.movie-detail-page-synopsis-text {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.movie-detail-page-sessions {
+    background-color: var(--surface);
+    border-radius: var(--border-radius);
+    padding: 30px;
+}
+
+.movie-detail-page-sessions>.movie-detail-page-section-title {
+    font-size: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--primary);
+    padding-bottom: 15px;
+}
+
+.session-group:not(:last-child) {
+    margin-bottom: 30px;
+}
+
+.session-group-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.session-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.session-list-item {
+    min-width: 0;
+}
+
+.session-card {
+    background-color: var(--primary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.session-card:hover {
+    background-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.session-card-time {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.session-card-room {
+    font-size: 13px;
+    color: #cbd5e1;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.movie-detail-page-empty-message {
+    padding: 16px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--primary);
+    border-radius: var(--border-radius);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow);
+}
+
+.movie-detail-page-empty-message-text {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+    font-family: var(--font-family);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+@media (max-width: 1070px) {
+    .movie-detail-page-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .movie-detail-page-title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-detail-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-detail-page-poster {
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 520px) {
+    .movie-detail-page-poster {
+        max-width: none;
+    }
+
+    .movie-detail-page-title {
+        font-size: 32px;
+    }
+
+    .movie-detail-page-meta {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .movie-detail-page-sessions {
+        padding: 20px;
+    }
+
+    .session-list {
+        grid-template-columns: 1fr;
+    }
+}

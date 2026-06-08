@@ -1,0 +1,134 @@
+<section class="app-container order-review-page">
+  @if (isLoading()) {
+  <div class="page-state order-review-page-state">
+    <app-loading text="Carregando prévia da compra"></app-loading>
+  </div>
+  } @else if (loadError()) {
+  <div class="page-state order-review-page-state">
+    <app-error-message [message]="loadError()!"></app-error-message>
+  </div>
+  } @else if (purchasePreview(); as preview) {
+  <section class="order-review-page-content">
+    <div class="order-review-page-icon" aria-hidden="true">
+      <svg class="order-review-page-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path class="order-review-page-icon-circle" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+
+        <polyline class="order-review-page-icon-check" points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+    </div>
+
+    <div class="order-review-page-header">
+      <h1 id="order-review-title" class="page-title order-review-page-title">Quase lá!</h1>
+
+      <p class="order-review-page-description">
+        Revise os detalhes do seu ingresso antes de confirmar a compra.
+      </p>
+    </div>
+
+    <article class="ticket-review-card">
+      <div class="ticket-review-card-header">
+        <div class="ticket-review-card-header-info">
+          <h2 id="ticket-review-title" class="ticket-review-card-title">
+            {{ preview.movieTitle }}
+          </h2>
+
+          <p class="ticket-review-card-subtitle">{{ preview.quantity }} ingresso(s)</p>
+        </div>
+      </div>
+
+      <dl class="ticket-review-card-details">
+        <div class="ticket-review-card-field">
+          <dt class="ticket-review-card-label">Cinema</dt>
+          <dd class="ticket-review-card-value">
+            {{ preview.cinemaName }}
+          </dd>
+        </div>
+
+        <div class="ticket-review-card-field">
+          <dt class="ticket-review-card-label">Sala</dt>
+          <dd class="ticket-review-card-value">
+            {{ preview.roomName }}
+          </dd>
+        </div>
+
+        <div class="ticket-review-card-field">
+          <dt class="ticket-review-card-label">Data</dt>
+          <dd class="ticket-review-card-value">
+            {{ formatSessionDate(preview.startsAt) }}
+          </dd>
+        </div>
+
+        <div class="ticket-review-card-field">
+          <dt class="ticket-review-card-label">Horário</dt>
+          <dd class="ticket-review-card-value">
+            {{ formatSessionTime(preview.startsAt) }}
+          </dd>
+        </div>
+
+        <div class="ticket-review-card-field">
+          <dt class="ticket-review-card-label">Tipo de ingresso</dt>
+          <dd class="ticket-review-card-value">
+            {{ ticketTypeTitle() }}
+          </dd>
+        </div>
+
+        <div class="ticket-review-card-field">
+          <dt class="ticket-review-card-label">Valor total</dt>
+          <dd class="ticket-review-card-value ticket-review-card-value-total">
+            {{ formattedTotal() }}
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+    <form [formGroup]="orderReviewForm" (ngSubmit)="onSubmit()" class="order-review-form">
+      <div class="order-review-form-group">
+        <label for="customerFullName" class="order-review-form-label order-review-form-label-required">
+          Nome completo
+        </label>
+
+        <div class="order-review-form-field" [class.invalid]="formHandler.isInvalid('customerFullName')">
+          <input id="customerFullName" type="text" formControlName="customerFullName" placeholder="Ex: João"
+            autocomplete="name" [attr.aria-invalid]="formHandler.isInvalid('customerFullName')" trimOnBlur />
+        </div>
+
+        @if (formHandler.showRequiredError('customerFullName')) {
+        <div id="customer-full-name-error" class="order-review-form-error">
+          Campo obrigatório
+        </div>
+        }
+      </div>
+
+      <div class="order-review-form-group">
+        <label for="customerEmail" class="order-review-form-label order-review-form-label-required">
+          E-mail
+        </label>
+
+        <div class="order-review-form-field" [class.invalid]="formHandler.isInvalid('customerEmail')">
+          <input id="customerEmail" type="email" formControlName="customerEmail" placeholder="Ex: joao@email.com"
+            autocomplete="email" [attr.aria-invalid]="formHandler.isInvalid('customerEmail')" trimOnBlur />
+        </div>
+
+        @if (formHandler.showRequiredError('customerEmail')) {
+        <div id="customer-email-required-error" class="order-review-form-error">
+          Campo obrigatório
+        </div>
+        }
+
+        @if (formHandler.showError('customerEmail', 'email')) {
+        <div id="customer-email-invalid-error" class="order-review-form-error">
+          E-mail inválido
+        </div>
+        }
+      </div>
+
+      <div class="order-review-form-actions">
+        <app-primary-button type="submit" size="large" fullWidth [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Confirmando compra' : 'Confirmar compra' }}
+        </app-primary-button>
+      </div>
+    </form>
+  </section>
+  }
+</section>

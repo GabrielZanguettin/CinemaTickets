@@ -1,0 +1,67 @@
+:host {
+    display: block;
+    width: fit-content;
+    max-width: min(100%, 720px);
+}
+
+.empty-message {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 16px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--primary);
+    border-radius: var(--border-radius);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    animation: fadeInUp 0.4s ease both;
+}
+
+.empty-message-icon {
+    flex: 0 0 auto;
+    color: var(--secondary);
+}
+
+.empty-message-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+    font-family: var(--font-family);
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    :host {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .empty-message {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

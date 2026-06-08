@@ -1,0 +1,129 @@
+<section class="app-container ticket-selection-page">
+  @if (isLoading()) {
+    <div class="page-state ticket-selection-page-state">
+      <app-loading text="Carregando resumo da compra"></app-loading>
+    </div>
+  } @else if (loadError()) {
+    <div class="page-state ticket-selection-page-state">
+      <app-error-message [message]="loadError()!"></app-error-message>
+    </div>
+  } @else if (ticketPurchasePreview(); as preview) {
+    <div class="ticket-selection-page-layout">
+      <section class="ticket-selection-page-panel">
+        <div class="ticket-selection-page-header">
+          <h1 id="ticket-selection-title" class="page-title ticket-selection-page-title">
+            Escolha seus ingressos
+          </h1>
+
+          <p class="ticket-selection-page-description">
+            Selecione o tipo de ingresso desejado para esta sessão.
+          </p>
+        </div>
+
+        <fieldset class="ticket-options">
+          @for (ticketOption of ticketOptions(); track ticketOption.type) {
+            <label class="ticket-option">
+              <input
+                type="radio"
+                name="ticket-type"
+                class="ticket-option-radio"
+                [checked]="selectedTicketType() === ticketOption.type"
+                (change)="selectTicketType(ticketOption.type)"
+              />
+
+              <span class="ticket-option-content">
+                <span class="ticket-option-body">
+                  <span class="ticket-option-radio-custom" aria-hidden="true"></span>
+
+                  <span class="ticket-option-info">
+                    <strong class="ticket-option-title">
+                      {{ ticketOption.title }}
+                    </strong>
+
+                    <span class="ticket-option-description">
+                      {{ ticketOption.description }}
+                    </span>
+                  </span>
+                </span>
+
+                <span class="ticket-option-price">
+                  {{ ticketOption.formattedPrice }}
+                </span>
+              </span>
+            </label>
+          }
+        </fieldset>
+      </section>
+
+      <aside class="ticket-selection-page-summary order-summary">
+        <h2 id="order-summary-title" class="order-summary-title">Resumo do pedido</h2>
+
+        <section class="order-summary-movie" aria-label="Filme selecionado">
+          <figure class="order-summary-poster poster-container">
+            <app-movie-poster [config]="moviePosterConfig()"></app-movie-poster>
+          </figure>
+
+          <div class="order-summary-movie-info">
+            <h3 class="order-summary-movie-title">
+              {{ preview.movieTitle }}
+            </h3>
+
+            <p class="order-summary-cinema">
+              {{ preview.cinemaName }}
+            </p>
+
+            <p class="order-summary-room">
+              {{ preview.roomName }}
+            </p>
+          </div>
+        </section>
+
+        <dl class="order-summary-details">
+          <div class="order-summary-row">
+            <dt class="order-summary-label">Data</dt>
+            <dd class="order-summary-value">
+              {{ formatSessionDate(preview.startsAt) }}
+            </dd>
+          </div>
+
+          <div class="order-summary-row">
+            <dt class="order-summary-label">Horário</dt>
+            <dd class="order-summary-value">
+              {{ formatSessionTime(preview.startsAt) }}
+            </dd>
+          </div>
+
+          <div class="order-summary-row">
+            <dt class="order-summary-label">Sala</dt>
+            <dd class="order-summary-value">
+              {{ preview.roomName }}
+            </dd>
+          </div>
+
+          <div class="order-summary-row">
+            <dt class="order-summary-label">Assentos disponíveis</dt>
+            <dd class="order-summary-value">
+              {{ preview.availableSeats }}
+            </dd>
+          </div>
+
+          <div class="order-summary-row order-summary-row-total">
+            <dt class="order-summary-label">Total</dt>
+            <dd class="order-summary-value">
+              {{ formattedTotal() }}
+            </dd>
+          </div>
+        </dl>
+
+        <app-primary-button
+          type="button"
+          fullWidth
+          [disabled]="selectedTicketType() === null"
+          (click)="goToCheckoutReview(preview.movieSessionId)"
+        >
+          Avançar
+        </app-primary-button>
+      </aside>
+    </div>
+  }
+</section>

@@ -1,0 +1,10 @@
+<button
+  [type]="type()"
+  [disabled]="disabled()"
+  class="primary-button"
+  [class.primary-button-full-width]="fullWidth()"
+  [class.primary-button-compact]="size() === 'compact'"
+  [class.primary-button-large]="size() === 'large'"
+>
+  <ng-content></ng-content>
+</button>

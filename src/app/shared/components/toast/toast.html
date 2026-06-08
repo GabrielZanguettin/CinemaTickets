@@ -1,0 +1,9 @@
+@if (toasts().length > 0) {
+<section class="toast-viewport">
+    @for (toast of toasts(); track toast.id) {
+    <app-toast-message [message]="toast.message" [title]="toast.title ?? ''" [variant]="toast.variant"
+        [dismissible]="toast.dismissible" [leaving]="toast.leaving" (closed)="close(toast.id)">
+    </app-toast-message>
+    }
+</section>
+}

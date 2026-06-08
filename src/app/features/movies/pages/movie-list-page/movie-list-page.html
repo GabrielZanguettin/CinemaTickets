@@ -1,0 +1,46 @@
+<section class="app-container movie-list-page">
+    <section class="movie-list-page-search" aria-label="Pesquisa de filmes">
+        <form class="movie-search" (submit)="onSearchSubmit(); $event.preventDefault()">
+            <input #movieSearchInput id="movie-search-input" class="movie-search-input" type="text"
+                aria-label="Pesquisar filmes" placeholder="Pesquisar filmes..." maxlength="100" [value]="searchTerm()"
+                (input)="onSearchInput(movieSearchInput.value)">
+
+            <button type="submit" class="movie-search-button" aria-label="Pesquisar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </form>
+    </section>
+
+    <section class="movie-list-page-content">
+        <h1 id="movie-list-title" class="page-title movie-list-page-title">
+            Em cartaz
+        </h1>
+
+        @if (isLoading()) {
+        <div class="page-state movie-list-page-state">
+            <app-loading text="Carregando filmes em cartaz"></app-loading>
+        </div>
+        } @else if (loadError()) {
+        <div class="page-state movie-list-page-state">
+            <app-error-message [message]="loadError()!"></app-error-message>
+        </div>
+        } @else if (movies().length > 0) {
+        <ul class="movie-grid movie-list-page-grid">
+            @for (movie of movies(); track movie.id; let index = $index) {
+            <li class="movie-grid-item">
+                <app-movie-card [movie]="movie" [style.--animation-order]="index">
+                </app-movie-card>
+            </li>
+            }
+        </ul>
+        } @else {
+        <div class="page-state movie-list-page-state">
+            <app-empty-message [message]="emptyMoviesMessage()"></app-empty-message>
+        </div>
+        }
+    </section>
+</section>

@@ -1,0 +1,83 @@
+<section class="app-container movie-detail-page">
+  @if (isLoading()) {
+    <div class="page-state movie-detail-page-state">
+      <app-loading text="Carregando detalhes do filme"></app-loading>
+    </div>
+  } @else if (loadError()) {
+    <div class="page-state movie-detail-page-state">
+      <app-error-message [message]="loadError()!"></app-error-message>
+    </div>
+  } @else if (movieDetails(); as movie) {
+    <article class="movie-detail-page-layout">
+      <figure class="movie-detail-page-poster poster-container">
+        <app-movie-poster [config]="moviePosterConfig()"></app-movie-poster>
+      </figure>
+
+      <div class="movie-detail-page-content">
+        <div class="movie-detail-page-header">
+          <h1 id="movie-detail-title" class="movie-detail-page-title">
+            {{ movie.title }}
+          </h1>
+
+          <div class="movie-detail-page-meta" aria-label="Informações do filme">
+            <app-age-rating-badge [ageRating]="movie.ageRating"></app-age-rating-badge>
+
+            <span class="movie-detail-page-genre">
+              {{ movie.genre }}
+            </span>
+
+            <span class="movie-detail-page-duration"> {{ movie.durationInMinutes }} min </span>
+          </div>
+        </div>
+
+        <section class="movie-detail-page-synopsis">
+          <h2 id="movie-synopsis-title" class="movie-detail-page-section-title">Sinopse</h2>
+
+          <p class="movie-detail-page-synopsis-text">
+            {{ movie.synopsis }}
+          </p>
+        </section>
+
+        <section class="movie-detail-page-sessions">
+          <h2 id="movie-sessions-title" class="movie-detail-page-section-title">
+            Sessões disponíveis
+          </h2>
+
+          @if (sessionGroups().length > 0) {
+            <div class="session-groups">
+              @for (group of sessionGroups(); track group.key) {
+                <section class="session-group">
+                  <h3 class="session-group-title">
+                    {{ group.dateLabel }} - {{ group.cinemaName }}
+                  </h3>
+
+                  <ul class="session-list">
+                    @for (session of group.sessions; track session.id) {
+                      <li class="session-list-item">
+                        <a [routerLink]="['/sessions', session.id, 'tickets']" class="session-card">
+                          <span class="session-card-time">
+                            {{ session.time }}
+                          </span>
+
+                          <span class="session-card-room">
+                            {{ session.roomName }}
+                          </span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+            </div>
+          } @else {
+            <div class="movie-detail-page-empty-message">
+              <p class="movie-detail-page-empty-message-text">
+                Nenhuma sessão disponível para este filme.
+              </p>
+            </div>
+          }
+        </section>
+      </div>
+    </article>
+  }
+</section>

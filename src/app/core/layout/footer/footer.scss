@@ -1,0 +1,32 @@
+footer {
+    background-color: var(--surface);
+    padding: 40px 0 20px;
+    margin-top: auto;
+    border-top: 1px solid var(--primary);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+}
+
+.logo-accent {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 0;
+    border-top: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+}

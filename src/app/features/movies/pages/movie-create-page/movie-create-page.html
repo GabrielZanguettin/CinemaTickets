@@ -1,0 +1,175 @@
+<section class="app-container movie-create-page">
+    <h1 id="movie-create-title" class="page-title movie-create-page-title">
+        Novo filme
+    </h1>
+
+    <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" class="movie-create-form">
+        <div class="movie-create-form-group">
+            <label for="title" class="movie-create-form-label movie-create-form-label-required">
+                Título do filme
+            </label>
+
+            <div class="movie-create-form-field" [class.invalid]="formHandler.isInvalid('title')">
+                <input id="title" type="text" formControlName="title" placeholder="Ex: Duna: Parte 2"
+                    [attr.aria-invalid]="formHandler.isInvalid('title')" trimOnBlur>
+            </div>
+
+            @if (formHandler.showRequiredError('title')) {
+            <div id="title-error" class="movie-create-form-error">
+                Campo obrigatório
+            </div>
+            }
+        </div>
+
+        <div class="movie-create-form-group">
+            <label for="synopsis" class="movie-create-form-label movie-create-form-label-required">
+                Sinopse
+            </label>
+
+            <div class="movie-create-form-field" [class.invalid]="formHandler.isInvalid('synopsis')">
+                <textarea id="synopsis" formControlName="synopsis" rows="4" placeholder="Breve descrição do filme"
+                    [attr.aria-invalid]="formHandler.isInvalid('synopsis')" trimOnBlur></textarea>
+            </div>
+
+            @if (formHandler.showRequiredError('synopsis')) {
+            <div id="synopsis-error" class="movie-create-form-error">
+                Campo obrigatório
+            </div>
+            }
+        </div>
+
+        <div class="movie-create-form-group">
+            <label for="duration" class="movie-create-form-label movie-create-form-label-required">
+                Duração (minutos)
+            </label>
+
+            <div class="movie-create-form-field" [class.invalid]="formHandler.isInvalid('duration')">
+                <input id="duration" type="text" inputmode="numeric" formControlName="duration" placeholder="Ex: 166"
+                    [attr.aria-invalid]="formHandler.isInvalid('duration')" onlyNumbers removeLeadingZeros trimOnBlur>
+            </div>
+
+            @if (formHandler.showRequiredError('duration')) {
+            <div id="duration-error" class="movie-create-form-error">
+                Campo obrigatório
+            </div>
+            }
+        </div>
+
+        <div class="movie-create-form-group">
+            <label for="genre" class="movie-create-form-label movie-create-form-label-required">
+                Gênero
+            </label>
+
+            <div class="movie-create-form-field" [class.invalid]="formHandler.isInvalid('genre')">
+                <input id="genre" type="text" formControlName="genre" placeholder="Ex: Ficção científica"
+                    [attr.aria-invalid]="formHandler.isInvalid('genre')" trimOnBlur>
+            </div>
+
+            @if (formHandler.showRequiredError('genre')) {
+            <div id="genre-error" class="movie-create-form-error">
+                Campo obrigatório
+            </div>
+            }
+        </div>
+
+        <div class="movie-create-form-group">
+            <label class="movie-create-form-label movie-create-form-label-required">
+                Classificação Indicativa
+            </label>
+
+            <app-select formControlName="ageRating" [options]="ageRatingOptions" placeholder="Selecione a classificação"
+                [invalid]="formHandler.isInvalid('ageRating')">
+            </app-select>
+
+            @if (formHandler.showRequiredError('ageRating')) {
+            <div class="movie-create-form-error">
+                Campo obrigatório
+            </div>
+            }
+        </div>
+
+        <div class="movie-create-form-group">
+            <label for="moviePosterFile" class="movie-create-form-label movie-create-form-label-required">
+                Poster do filme
+            </label>
+
+            <div class="movie-poster-upload" [class.invalid]="formHandler.isInvalid('posterFile')"
+                [class.dragging]="isDraggingMoviePosterFile()" (dragover)="onMoviePosterFileDragOver($event)"
+                (dragleave)="onMoviePosterFileDragLeave($event)" (drop)="onMoviePosterFileDrop($event)">
+                <input id="moviePosterFile" name="posterFile" type="file"
+                    accept="image/png, image/jpeg, image/webp, image/gif, image/svg+xml"
+                    class="movie-poster-upload-input" [attr.aria-invalid]="formHandler.isInvalid('posterFile')"
+                    (change)="onMoviePosterFileSelected($event)">
+
+                <div class="movie-poster-upload-content">
+                    @if (posterFileName()) {
+                    <div class="movie-poster-upload-selected-file">
+                        <div class="movie-poster-upload-file-icon">
+                            <svg width="40" height="48" viewBox="0 0 36 48" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path
+                                    d="M4 2C2.89543 2 2 2.89543 2 4V44C2 45.1046 2.89543 46 4 46H32C33.1046 46 34 45.1046 34 44V14L22 2H4Z"
+                                    fill="transparent" stroke="#D1D5DB" stroke-width="2" />
+                                <path d="M22 2V14H34" stroke="#D1D5DB" stroke-width="2" />
+                            </svg>
+
+                            <div class="movie-poster-upload-file-badge">
+                                IMG
+                            </div>
+                        </div>
+
+                        <span class="movie-poster-upload-filename" [title]="posterFileName()">
+                            {{ posterFileName() }}
+                        </span>
+                    </div>
+                    } @else {
+                    <div class="movie-poster-upload-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M17.4 19c2.1 0 3.6-1.8 3.6-4 0-2.1-1.6-3.8-3.7-3.9A8 8 0 0 0 3 15c0 2.2 1.8 4 4 4" />
+                            <polyline points="16 11 12 7 8 11" />
+                            <line x1="12" y1="7" x2="12" y2="19" />
+                        </svg>
+                    </div>
+
+                    <span class="movie-poster-upload-text">
+                        <span class="movie-poster-upload-highlight">
+                            Clique para fazer upload
+                        </span>
+                        ou arraste e solte
+                    </span>
+
+                    <span id="moviePosterFileHelp" class="movie-poster-upload-hint">
+                        Apenas imagens PNG, JPEG, WEBP, GIF ou SVG são permitidas.
+                    </span>
+                    }
+                </div>
+            </div>
+
+            @if (formHandler.showRequiredError('posterFile')) {
+            <div class="movie-create-form-error">
+                Campo obrigatório
+            </div>
+            }
+
+            @if (formHandler.showError('posterFile', 'invalidFileType')) {
+            <div class="movie-create-form-error">
+                Apenas imagens PNG, JPEG, WEBP, GIF ou SVG são permitidas
+            </div>
+            }
+        </div>
+
+        <div class="movie-create-form-actions">
+            @if (submitError()) {
+            <div class="movie-create-form-error">
+                {{ submitError() }}
+            </div>
+            }
+
+            <app-primary-button type="submit" [disabled]="isSubmitting()">
+                {{ isSubmitting() ? 'Salvando filme' : 'Salvar filme' }}
+            </app-primary-button>
+        </div>
+    </form>
+</section>

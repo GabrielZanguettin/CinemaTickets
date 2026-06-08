@@ -1,0 +1,24 @@
+:host {
+    display: contents;
+}
+
+.toast-viewport {
+    position: fixed;
+    top: 96px;
+    right: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(420px, calc(100vw - 40px));
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .toast-viewport {
+        top: 88px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+    }
+}

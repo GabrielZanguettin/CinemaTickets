@@ -1,0 +1,34 @@
+<article class="movie-card">
+  @let currentMovie = movie();
+
+  <figure class="movie-card-poster">
+    <app-movie-poster [config]="posterConfig()">
+      <div class="movie-card-overlay">
+        <app-primary-button
+          size="compact"
+          fullWidth
+          [attr.aria-label]="'Ver sessões de ' + currentMovie.title"
+          (click)="goToMovieSessions()"
+        >
+          Ver sessões
+        </app-primary-button>
+      </div>
+    </app-movie-poster>
+  </figure>
+
+  <div class="movie-card-info">
+    <h2 class="movie-card-title">
+      {{ currentMovie.title }}
+    </h2>
+
+    <div class="movie-card-meta" aria-label="Informações do filme">
+      <app-age-rating-badge [ageRating]="currentMovie.ageRating"></app-age-rating-badge>
+
+      <span class="movie-card-genre">
+        {{ currentMovie.genre }}
+      </span>
+
+      <span class="movie-card-duration"> {{ currentMovie.durationInMinutes }} min </span>
+    </div>
+  </div>
+</article>
